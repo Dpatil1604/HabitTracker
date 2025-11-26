@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+<style>
+:root {
+  --wine: #800020;
+  --wine-light: #b3375a;
+  --text-dark: #1a1a1a;
+}
+
+body {
+  background: #f4f4f4;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: var(--wine);
+  padding: 30px;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.sidebar h3 {
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.sidebar a {
+  color: white;
+  display: block;
+  padding: 12px 0;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar a:hover {
+  color: #ffd4e0;
+}
+
+/* Main Panel */
+.main {
+  margin-left: 260px;
+  padding: 40px;
+}
+
+h2 {
+  color: var(--wine);
+  font-weight: 700;
+}
+
+/* Cards */
+.card-custom {
+  background: white;
+  border: 2px solid var(--wine);
+  border-radius: 0px;
+  padding: 25px;
+  transition: 0.2s ease;
+}
+
+.card-custom:hover {
+  transform: translateY(-4px);
+}
+
+/* Charts */
+.chart-img {
+  border: 2px solid var(--wine);
+  border-radius: 0px;
+  width: 100%;
+}
+
+/* List */
+ul li {
+  font-size: 16px;
+  padding: 4px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ▬▬▬ SIDEBAR ▬▬▬ -->
+<div class="sidebar">
+  <h3>Task Manager</h3>
+  <a href="/dashboard">Dashboard</a>
+  <a href="/tasks">Tasks</a>
+  <a href="/habits">Habits</a>
+  <a href="/">Back to Home</a>
+  <a href="/logout">Logout</a>
+</div>
+
+<!-- ▬▬▬ MAIN CONTENT ▬▬▬ -->
+<div class="main">
+
+  <h2>Welcome, {{ name }}!</h2>
+  <hr>
+
+  <!-- ▬▬▬ STATS ROW ▬▬▬ -->
+  <div class="row mt-4">
+
+    <div class="col-md-3 mb-3">
+      <div class="card-custom text-center">
+        <h5>Total Tasks</h5>
+        <h3>{{ total_tasks }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card-custom text-center">
+        <h5>Completed Today</h5>
+        <h3>{{ completed_tasks }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card-custom text-center">
+        <h5>Total Habits</h5>
+        <h3>{{ total_habits }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card-custom text-center">
+        <h5>Habits Completed Today</h5>
+        <h3>{{ completed_habits }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ▬▬▬ HABIT STREAKS ▬▬▬ -->
+  <div class="card-custom mb-4">
+    <h4>Habit Streaks</h4>
+    <ul>
+      {% for h, streak in habit_streaks.items() %}
+        <li>{{ h }} → <b>{{ streak }}</b> day(s)</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- ▬▬▬ WEEKLY CHARTS ▬▬▬ -->
+  <div class="row mb-4">
+    
+    <div class="col-md-6 mb-3">
+      <h5><strong>Weekly Task Chart</strong></h5>
+      <img src="{{ url_for('static', filename='charts/task_weekly.png') }}" class="chart-img">
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <h5><strong>Weekly Habit Chart</strong> </h5>
+      <img src="{{ url_for('static', filename='charts/habit_weekly.png') }}" class="chart-img">
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

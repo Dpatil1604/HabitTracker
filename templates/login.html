@@ -1,0 +1,97 @@
+<!-- LOGIN PAGE -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<style>
+
+:root {
+  --wine: #800020;           /* Wine color */
+  --wine-light: #b3375a;
+  --text-dark: #1a1a1a;
+}
+
+body {
+  background: #f4f4f4;        /* Light grey background */
+  font-family: "Poppins";
+  color: var(--text-dark);
+}
+
+.auth {
+  max-width: 420px;
+  margin: 80px auto;
+  background: white;          /* White card */
+  padding: 40px;
+  border: 2px solid var(--wine); /* Wine border */
+  border-radius: 0px;         /* Sharp edges */
+}
+
+h3 {
+  text-align: center;
+  color: var(--wine);
+  font-weight: 700;
+}
+
+.form-control {
+  background: white;
+  border: 1px solid #ccc;
+  color: var(--text-dark);
+  border-radius: 0px;         /* Sharp edges */
+}
+
+.btn-main {
+  background: var(--wine);
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 0px;         /* Sharp edges */
+  color: white;
+  font-weight: 600;
+}
+
+.btn-outline {
+  border: 2px solid var(--wine);
+  width: 100%;
+  padding: 12px;
+  border-radius: 0px;         /* Sharp edges */
+  color: var(--wine);
+  font-weight: 600;
+  background: transparent;
+}
+
+a {
+  color: var(--wine);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="auth">
+  <h3>Login</h3>
+
+  <form method="POST">
+    <label>Email</label>
+    <input type="email" name="email" class="form-control mb-3" required>
+
+    <label>Password</label>
+    <input type="password" name="password" class="form-control mb-3" required>
+
+    <button class="btn-main">Login</button>
+  </form>
+
+  <!-- ▬▬ BACK TO HOME BUTTON ADDED ▬▬ -->
+  <a href="/" class="btn-outline mt-3 d-block text-center">Back to Home</a>
+
+  <p class="text-center mt-2">No account?
+    <a href="/register">Register</a>
+  </p>
+</div>
+
+</body>
+</html>
