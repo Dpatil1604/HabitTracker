@@ -294,11 +294,12 @@ def add_habit():
 def complete_habit(habit_id):
     conn = get_db_connection()
     cur = conn.cursor()
-    cur.execute("INSERT INTO habit_status(habit_id,date,completed) VALUES (?,?,1)",
+    cur.execute("INSERT INTO habit_status(habit_id, date, completed) VALUES (?, DATE('now'), 1)",
                 (habit_id,))
     conn.commit()
     conn.close()
     return redirect(url_for("habits"))
+
 
 
 @app.route("/delete_habit/<int:habit_id>")
