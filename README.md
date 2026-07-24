@@ -19,5 +19,5 @@ A habit tracking web application that helps users build and maintain daily habit
 
 ## Project Type
 
-Practice project — built to learn front-end and back-end integration.
+Personal project — built to strengthen front-end and back-end integration skills.
 
